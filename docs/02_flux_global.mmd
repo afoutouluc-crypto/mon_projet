@@ -1,0 +1,17 @@
+flowchart TD
+    A([Démarrage du script - cron quotidien]) --> B[Récupérer les prospects actifs en base]
+    B --> C[Récupérer l'historique des conversations]
+    C --> D{Pour chaque prospect actif}
+    D --> E{A-t-il déjà été contacté ?}
+    E -- Non --> F[Action = PREMIER_CONTACT]
+    E -- Oui --> G{Délai depuis le dernier contact > seuil ?}
+    G -- Oui --> H[Action = RELANCE]
+    G -- Non --> I[Action = AUCUNE_ACTION]
+    F --> J[Générer le message via l'IA]
+    H --> J
+    I --> K[Passer au prospect suivant]
+    J --> L[Envoyer le message via l'API WhatsApp]
+    L --> M[Enregistrer l'échange en base]
+    M --> K
+    K --> D
+    D -- Tous traités --> N([Fin du script])

@@ -1,0 +1,24 @@
+flowchart TD
+    A([Prospect actif]) --> B[Récupérer son service associé]
+    B --> C[dernier_echange - prospect_id]
+    C --> D{Historique trouvé ?}
+    D -- Non --> E[decider_action = PREMIER_CONTACT]
+    D -- Oui --> F[delai_depasse - derniere_date, seuil_jours]
+    F -- Oui --> G[decider_action = RELANCE]
+    F -- Non --> H[decider_action = AUCUNE_ACTION]
+    H --> Z([Aucune action - fin])
+    E --> I[construire_prompt - prospect, service, historique]
+    G --> I
+    I --> J[generer_reponse_ia - prompt]
+    J --> K{Contrôle du message: longueur, mots-clés interdits}
+    K -- Refusé --> L[Log erreur + message non envoyé]
+    L --> Z
+    K -- Validé --> M[envoyer_message - numero, texte]
+    M --> N{Envoi réussi ?}
+    N -- Non --> O[Log erreur WhatsApp - retry raisonnable]
+    O --> Z
+    N -- Oui --> P[enregistrer_echange en base - message envoyé]
+    P --> Q([En attente de réponse])
+    Q -.webhook déclenché.-> R[Réception réponse via webhook]
+    R --> S[enregistrer_echange - mise à jour reponseRecue]
+    S --> T([Réponse enregistrée])

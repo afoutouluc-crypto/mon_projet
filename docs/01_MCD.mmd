@@ -1,0 +1,32 @@
+erDiagram
+    SERVICE ||--o{ PROSPECT : "concerne (1,N)"
+    PROSPECT ||--o{ CONVERSATION : "possède (1,N)"
+
+    SERVICE {
+        int id PK
+        varchar nomService
+        text description
+        varchar lienWeb
+        varchar lienApp
+        varchar objectif
+    }
+
+    PROSPECT {
+        int id PK
+        varchar nomPrenom
+        varchar numeroTelephone1
+        varchar numeroTelephone2
+        int serviceId FK
+        datetime dateCreation
+        boolean active
+    }
+
+    CONVERSATION {
+        int id PK
+        int prospectId FK
+        varchar numero
+        text messageEnvoye
+        text reponseRecue
+        datetime dateMessage
+        datetime dateReponse
+    }
