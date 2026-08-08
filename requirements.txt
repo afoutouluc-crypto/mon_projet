@@ -1,0 +1,16 @@
+# Ajouter les packages au fur et à mesure avec :
+#   pip install <package> && pip freeze > requirements.txt
+#
+# Packages prévus (à décommenter/ajuster selon vos choix Phase 3/6/7) :
+# mysql-connector-python
+# SQLAlchemy
+# PyMySQL
+# python-dotenv
+# requests
+# httpx
+# flask
+# fastapi
+# uvicorn
+# anthropic
+# pytest
+# pytest-mock
