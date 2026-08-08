@@ -1,16 +1,9 @@
-# Ajouter les packages au fur et à mesure avec :
-#   pip install <package> && pip freeze > requirements.txt
-#
-# Packages prévus (à décommenter/ajuster selon vos choix Phase 3/6/7) :
-# mysql-connector-python
-# SQLAlchemy
-# PyMySQL
-# python-dotenv
-# requests
-# httpx
-# flask
-# fastapi
-# uvicorn
-# anthropic
-# pytest
-# pytest-mock
+colorama==0.4.6
+iniconfig==2.3.0
+mysql-connector-python==26.7.0
+packaging==26.3
+pluggy==1.6.0
+Pygments==2.20.0
+pytest==9.1.1
+pytest-mock==3.15.1
+python-dotenv==1.2.2
